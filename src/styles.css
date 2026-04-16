@@ -1,0 +1,81 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #222;
+  background-color: #f6f8fb;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 24px;
+  background: #ffffff;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+header {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0 0 12px;
+}
+
+section {
+  margin-bottom: 24px;
+}
+
+.card {
+  border: 1px solid #e4e7ed;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #fafbff;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #d3d7df;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #0052cc;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #97a3b7;
+  cursor: not-allowed;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td,
+th {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #e6ebf3;
+}

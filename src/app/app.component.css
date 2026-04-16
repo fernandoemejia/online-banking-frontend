@@ -1,0 +1,15 @@
+.app-shell h2 {
+  margin-top: 0;
+}
+
+.card div {
+  margin-bottom: 16px;
+}
+
+input, select {
+  max-width: 320px;
+}
+
+button {
+  margin-top: 8px;
+}

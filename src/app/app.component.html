@@ -1,0 +1,81 @@
+<div class="app-shell">
+  <header>
+    <h1>Online Banking Portal</h1>
+    <p>Manage accounts, deposit, withdraw, and transfer funds.</p>
+    <div *ngIf="message" class="card">
+      <strong>{{ message }}</strong>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Account summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Account</th>
+          <th>Owner</th>
+          <th>Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let account of accounts">
+          <td>{{ account.id }}</td>
+          <td>{{ account.ownerName }}</td>
+          <td>{{ account.balance | currency:'USD' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Account operations</h2>
+    <label for="account">Select account</label>
+    <select id="account" [(ngModel)]="selectedAccountId">
+      <option *ngFor="let account of accounts" [value]="account.id">{{ account.ownerName }} ({{ account.id }})</option>
+    </select>
+
+    <div>
+      <label>Deposit amount</label>
+      <input type="number" [(ngModel)]="depositAmount" min="0.01" step="0.01" />
+      <button (click)="deposit()">Deposit</button>
+    </div>
+
+    <div>
+      <label>Withdraw amount</label>
+      <input type="number" [(ngModel)]="withdrawAmount" min="0.01" step="0.01" />
+      <button (click)="withdraw()">Withdraw</button>
+    </div>
+
+    <div>
+      <label>Transfer amount</label>
+      <input type="number" [(ngModel)]="transferAmount" min="0.01" step="0.01" />
+      <label>Recipient account</label>
+      <select [(ngModel)]="transferTargetId">
+        <option *ngFor="let account of accounts" [value]="account.id">{{ account.ownerName }} ({{ account.id }})</option>
+      </select>
+      <button (click)="transfer()">Transfer</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Recent transactions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Account</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let transaction of transactions">
+          <td>{{ transaction.timestamp | date:'short' }}</td>
+          <td>{{ transaction.type }}</td>
+          <td>{{ transaction.amount | currency:'USD' }}</td>
+          <td>{{ transaction.accountId }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
